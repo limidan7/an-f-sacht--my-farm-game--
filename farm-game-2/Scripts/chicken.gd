@@ -13,6 +13,7 @@ var max_y = 1400
 
 
 func _ready() -> void:
+	Global.chicken_count += 1
 	randomize()
 	randspawn()
 	if position.x > 870 and position.y > 420:
@@ -37,7 +38,7 @@ func randaction():
 
 		is_acting = true
 
-		var action = randi_range(0, 3)
+		var action = randi_range(0, 4)
 
 		match action:
 			0:
@@ -48,6 +49,8 @@ func randaction():
 				await walk_right()
 			3:
 				await randpos()
+			4:
+				await egg()
 
 		is_acting = false
 		randaction()
@@ -107,6 +110,11 @@ func randpos():
 		await get_tree().physics_frame
 
 	velocity = Vector2.ZERO
+	
+	
+
+func egg():
+	pass
 	
 func randspawndir():
 	var gimp = randf_range(0,1)

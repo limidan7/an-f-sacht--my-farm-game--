@@ -12,7 +12,10 @@
 [ext_resource type="Script" uid="uid://bjtv0jqid4p6m" path="res://Scripts/sprint label.gd" id="7_5rrr5"]
 [ext_resource type="PackedScene" uid="uid://bg3ifvt6crl5h" path="res://Scenes/chicken.tscn" id="7_ienac"]
 [ext_resource type="FontFile" uid="uid://bof8o5leebbql" path="res://Sprites/PhantomGuardiansCoolGamingBold-q2Rlx.otf" id="7_or7tv"]
+[ext_resource type="Script" uid="uid://bcp57oxlhgde4" path="res://Scenes/StaminaBar.gd" id="13_bktio"]
 [ext_resource type="Script" uid="uid://c4k46p7dakjfp" path="res://Scripts/Sprint_button.gd" id="13_fhlu0"]
+[ext_resource type="Script" uid="uid://dyccx7e5mpqyy" path="res://Scenes/chickencount.gd" id="14_44tr1"]
+[ext_resource type="PackedScene" uid="uid://bhx8tg7ikn13k" path="res://Scenes/egg.tscn" id="15_nrlyp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fhlu0"]
 texture = ExtResource("1_esopp")
@@ -181,7 +184,7 @@ font = ExtResource("7_or7tv")
 
 [sub_resource type="LabelSettings" id="LabelSettings_ienac"]
 font = ExtResource("7_or7tv")
-font_size = 50
+font_size = 35
 
 [node name="Level" type="Node2D" unique_id=50586562]
 
@@ -222,10 +225,10 @@ polygon = PackedVector2Array(-329.7002, -222.68872, -325.37012, 228.81726, -593.
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1917663017]
 custom_maximum_size = Vector2(0, -1)
-offset_right = 574.0
 offset_bottom = 143.0
 theme_override_constants/separation = 140
 script = ExtResource("2_fuudy")
+metadata/_edit_use_anchors_ = true
 
 [node name="WATERINGCAN" type="Panel" parent="CanvasLayer/HBoxContainer" unique_id=1490260567]
 layout_mode = 2
@@ -287,29 +290,45 @@ script = ExtResource("3_8rbpu")
 
 [node name="sprint amount" type="Label" parent="CanvasLayer" unique_id=1235992]
 unique_name_in_owner = true
-offset_left = 882.0
-offset_right = 1151.0
-offset_bottom = 92.0
+offset_left = 761.0
+offset_top = 21.0
+offset_right = 1127.0
+offset_bottom = 79.0
+text = "Stamina Bar Text"
 label_settings = SubResource("LabelSettings_ienac")
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("7_5rrr5")
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1420585467]
-visible = false
-z_index = -1
-offset_right = 439.0
-offset_bottom = 151.0
-color = Color(0.29803923, 0.29803923, 0.29803923, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Sprint button" type="Button" parent="CanvasLayer" unique_id=945038255]
-offset_left = 5.0
-offset_top = 538.0
-offset_right = 178.0
-offset_bottom = 641.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -103.0
+offset_right = 173.0
+grow_vertical = 0
 toggle_mode = true
 text = "Click for faster sprint"
 script = ExtResource("13_fhlu0")
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=922649952]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -391.0
+offset_top = 21.0
+offset_right = -27.0
+offset_bottom = 79.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+show_percentage = false
+script = ExtResource("13_bktio")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2141821648]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("14_44tr1")
 
 [node name="Chickens" type="Node2D" parent="." unique_id=786798756]
 
@@ -320,6 +339,9 @@ script = ExtResource("13_fhlu0")
 [node name="chicken3" parent="Chickens" unique_id=1567008779 instance=ExtResource("7_ienac")]
 
 [node name="chicken4" parent="Chickens" unique_id=917389147 instance=ExtResource("7_ienac")]
+
+[node name="egg" parent="." unique_id=2020822973 instance=ExtResource("15_nrlyp")]
+position = Vector2(346, 246)
 
 [connection signal="toggled" from="CanvasLayer/Sprint button" to="CanvasLayer/Sprint button" method="_on_toggled"]
 

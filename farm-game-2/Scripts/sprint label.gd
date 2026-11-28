@@ -3,6 +3,7 @@ extends Label
 @onready var Staminanode = $"../../Player/Stamina"
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	text = str(snapped(Global.stamina, 0))
 	print(Global.stamina)
 	label_settings.font_color = Color.WHITE
