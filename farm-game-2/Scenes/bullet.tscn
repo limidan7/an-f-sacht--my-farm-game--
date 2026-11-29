@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dwnla2gsgvqu0"]
+
+[ext_resource type="Script" uid="uid://cny0tq42gtcnu" path="res://bullet.gd" id="1_oduel"]
+[ext_resource type="Texture2D" uid="uid://b3bx20cq07frj" path="res://Sprites/cozy-farm-lite/props/1x/rock.png" id="2_ycag2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2affl"]
+size = Vector2(49, 33)
+
+[node name="bullet" type="Area2D" unique_id=166220154]
+script = ExtResource("1_oduel")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2096733693]
+position = Vector2(20.5, 20.5)
+scale = Vector2(3.5625, 3.5625)
+texture = ExtResource("2_ycag2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=613589446]
+position = Vector2(19.5, 34.5)
+shape = SubResource("RectangleShape2D_2affl")

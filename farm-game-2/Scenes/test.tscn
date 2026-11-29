@@ -6,8 +6,4 @@
 
 [node name="Node2D" parent="." unique_id=1685971604 instance=ExtResource("1_37kl0")]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1765815745]
-offset_right = 40.0
-offset_bottom = 40.0
-
 [editable path="Node2D"]

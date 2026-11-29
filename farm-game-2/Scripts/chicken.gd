@@ -1,11 +1,13 @@
 
 extends CharacterBody2D
 var is_seeds
+var is_dead 
 @onready var timer = $Timer
 @onready var Player = $"../../Player"
+
 var is_acting = false
 var speed = 200
-
+@onready var eggpreload = preload("res://Scenes/egg.tscn")
 var min_x = -1840
 var max_x = 2350
 var min_y = -710
@@ -32,6 +34,8 @@ func randspawn():
 
 
 func randaction():
+	if is_dead:
+		return
 	if Global.seed == false:
 		if is_acting:
 			return
@@ -50,7 +54,9 @@ func randaction():
 			3:
 				await randpos()
 			4:
-				await egg()
+				await lay()
+			
+		
 
 		is_acting = false
 		randaction()
@@ -69,7 +75,7 @@ func walk_left():
 	$AnimatedSprite2D.flip_h = true
 	
 
-	while position.x > target and Global.seed == false:
+	while position.x > target and Global.seed == false and not is_dead:
 		$AnimatedSprite2D.play("default")
 		velocity.x = -speed
 		flipcheck()
@@ -85,7 +91,7 @@ func walk_right():
 	$AnimatedSprite2D.flip_h = false
 	
 
-	while position.x < target and Global.seed == false:
+	while position.x < target and Global.seed == false and not is_dead:
 		$AnimatedSprite2D.play("default")
 		velocity.x = speed
 		flipcheck()
@@ -100,7 +106,7 @@ func randpos():
 	var targety = randf_range(min_y, max_y)
 
 	
-	while position.distance_to(Vector2(targetx, targety)) > 5 and Global.seed == false:
+	while position.distance_to(Vector2(targetx, targety)) > 5 and Global.seed == false and not is_dead:
 		var direction = (Vector2(targetx, targety) - position).normalized()
 		$AnimatedSprite2D.play("default")
 		velocity = direction * speed
@@ -113,8 +119,7 @@ func randpos():
 	
 	
 
-func egg():
-	pass
+
 	
 func randspawndir():
 	var gimp = randf_range(0,1)
@@ -149,6 +154,10 @@ func seeds(delta):
 	
 	
 func _physics_process(delta: float) -> void:
+	
+	if is_dead:
+		velocity = Vector2.ZERO
+		return
 	if Global.seed == true:
 		seeds(delta)
 		$AnimatedSprite2D.play("default")
@@ -162,5 +171,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		$AnimatedSprite2D.scale = Vector2(1,1)
 		
+		
 	
+func die():
+	is_dead = true
+	velocity = Vector2.ZERO
+	is_acting = false
 	
+func lay():
+	var egginst = eggpreload.instantiate()
+	get_parent().add_child(egginst)
+	print("laid")

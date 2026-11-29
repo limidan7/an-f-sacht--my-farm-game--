@@ -60,23 +60,24 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2affl"]
-radius = 5.2
+radius = 5.6035695
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v2wjl"]
-radius = 5.8309517
+radius = 5.2038445
 
 [node name="Chicken" type="CharacterBody2D" unique_id=1685971604]
 scale = Vector2(5, 5)
 script = ExtResource("1_jy3mo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=954135264]
-position = Vector2(1, 0)
+position = Vector2(-2.9999998, 2.9999998)
 sprite_frames = SubResource("SpriteFrames_2affl")
 animation = &"Idle"
 frame_progress = 0.7565431
+offset = Vector2(2.9999998, -2.9999998)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=973725875]
-position = Vector2(-0.19999999, 0.79999995)
+position = Vector2(0, 2.9802322e-08)
 shape = SubResource("CircleShape2D_2affl")
 
 [node name="Timer" type="Timer" parent="." unique_id=767744853]
@@ -85,7 +86,7 @@ shape = SubResource("CircleShape2D_2affl")
 script = ExtResource("3_7h841")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1499901176]
-position = Vector2(-0.19999999, 0.79999995)
+position = Vector2(-2.9802322e-08, 2.9802322e-08)
 shape = SubResource("CircleShape2D_v2wjl")
 
 [connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]

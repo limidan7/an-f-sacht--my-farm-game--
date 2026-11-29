@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bf1hudpbv2xfe"]
+
+[ext_resource type="Script" uid="uid://btdu8tslfdc7i" path="res://gun.gd" id="1_vk1bi"]
+[ext_resource type="Texture2D" uid="uid://b38s7nmjruwdf" path="res://Sprites/cozy-farm-lite/fences/4x/fence-v.png" id="2_dk5gl"]
+
+[node name="gun" type="Node2D" unique_id=2064610586]
+script = ExtResource("1_vk1bi")
+
+rotation = 1.5707964
+texture = ExtResource("2_dk5gl")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1938323579]
+gizmo_extents = 151.0

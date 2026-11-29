@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhx8tg7ikn13k"]
 
-[ext_resource type="Script" uid="uid://88xky5rxibdn" path="res://Scenes/egg.gd" id="1_1iuog"]
+[ext_resource type="Script" uid="uid://88xky5rxibdn" path="res://Scripts/egg.gd" id="1_1iuog"]
 [ext_resource type="Texture2D" uid="uid://cu0s66fimmnfx" path="res://Sprites/Sprout Lands - Sprites - Basic pack/Objects/Egg item.png" id="1_jdgtd"]
 
 [node name="egg" type="Node2D" unique_id=2020822973]
@@ -11,7 +11,7 @@ scale = Vector2(1.7, 1.7)
 texture = ExtResource("1_jdgtd")
 
 [node name="Timer" type="Timer" parent="." unique_id=1042727333]
-wait_time = 15.0
+wait_time = 1.685
 autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
