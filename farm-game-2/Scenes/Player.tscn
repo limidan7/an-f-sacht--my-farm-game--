@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://s8g7kdpke61t" path="res://Sprites/Sprout Lands - Sprites - Basic pack/Characters/Basic Charakter Spritesheet.png" id="2_kyqiw"]
 [ext_resource type="Script" uid="uid://bsw0b0sa3464g" path="res://Scripts/Player-based scripts/stamina.gd" id="4_dewec"]
 [ext_resource type="Script" uid="uid://lnfswcersla0" path="res://Scripts/Player-based scripts/axe_detect.gd" id="5_5ixxa"]
+[ext_resource type="Script" uid="uid://nthwibeltbtq" path="res://Scenes/feather detect.gd" id="6_nn08x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jy3mo"]
 size = Vector2(145, 156)
@@ -237,6 +238,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_2affl"]
 radius = 147.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_v2wjl"]
+radius = 66.61081
+
 [node name="Imreor" type="CharacterBody2D" unique_id=801090483]
 script = ExtResource("1_rpqav")
 
@@ -263,3 +267,9 @@ script = ExtResource("5_5ixxa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AXE_DETECT" unique_id=1886260520]
 shape = SubResource("CircleShape2D_2affl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1908562296]
+script = ExtResource("6_nn08x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1866473995]
+shape = SubResource("CircleShape2D_v2wjl")

@@ -1,7 +1,7 @@
 extends Node
 
 @onready var stamina = Global.stamina
-var drain_rate = 20
+var drain_rate = 10
 var regen_rate = 5
 var max_stamina:float = 100
 var is_sprinting :bool 

@@ -5,6 +5,8 @@ var chickenmove
 @onready var parent = get_parent()
 @onready var axe_detect = $"../../../Player/AXE_DETECT"
 @onready var animsprite = $"../AnimatedSprite2D"
+@onready var featherdrop = preload("res://Scenes/Feather drop.tscn")
+@onready var level = get_tree().current_scene
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	chickenmove = false
@@ -22,7 +24,9 @@ func _on_area_entered(area: Area2D) -> void:
 		Global.chicken_count -= 1
 		get_parent().die()
 		$"../AnimatedSprite2D".stop()
+		await featherdropper()
 		await death_animation()
+		
 		
 		
 		parent.queue_free()
@@ -37,6 +41,14 @@ func death_animation():
 		degrees = -90
 	print("death animation should be running")
 	var tween = create_tween()
-	tween.tween_property(parent, "rotation_degrees", degrees, 0.3)
-	tween.parallel().tween_property(animsprite, "modulate.a", 00, 1)
+	tween.tween_property(parent, "rotation_degrees", degrees, 0.5)
+	tween.parallel().tween_property(animsprite, "modulate",Color(1,1,1,0), 3)
 	await tween.finished
+	
+func featherdropper():
+	var featherinstance = featherdrop.instantiate()
+	featherinstance.global_position = get_parent().global_position
+	level.add_child(featherinstance)
+	print("feathered")
+	
+	

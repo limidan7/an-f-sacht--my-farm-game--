@@ -15,15 +15,16 @@ var max_y = 1400
 
 
 func _ready() -> void:
-	Global.chicken_count += 1
-	randomize()
-	randspawn()
-	if position.x > 870 and position.y > 420:
-		randspawn()
-	$CollisionShape2D.disabled = true
-	randaction()
-	$AnimatedSprite2D.scale = Vector2(1,1)
-
+	if Global.chicken_count < 50:
+		Global.chicken_count += 1
+		randomize()
+		if position.x > 870 and position.y > 420:
+			pass
+		$CollisionShape2D.disabled = true
+		randaction()
+		$AnimatedSprite2D.scale = Vector2(1,1)
+	else:
+		queue_free()
 
 
 func randspawn():
@@ -179,6 +180,19 @@ func die():
 	is_acting = false
 	
 func lay():
-	var egginst = eggpreload.instantiate()
-	get_parent().add_child(egginst)
-	print("laid")
+	var randeggchance = randi_range(1,20)
+	if Global.chicken_count < 50:
+		if randeggchance == 9:
+			var egginst = eggpreload.instantiate()
+			if Global.chicken_count < 50:
+				egginst.global_position = global_position
+				get_parent().add_child(egginst)
+		
+				print("laid")
+			else:
+				print("cracked")
+		else:
+			print("didnt get 9")
+
+	else:
+		print("miscarriage")

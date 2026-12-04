@@ -6,6 +6,7 @@
 [node name="gun" type="Node2D" unique_id=2064610586]
 script = ExtResource("1_vk1bi")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=233436211]
 rotation = 1.5707964
 texture = ExtResource("2_dk5gl")
 

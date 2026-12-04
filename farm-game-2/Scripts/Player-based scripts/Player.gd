@@ -13,21 +13,21 @@ func _ready() -> void:
 	
 	
 	movable = true
-	Sprite.play("Idle")
+	Sprite.play("Idle")#allows the player to be moved and automatically plays the default animation (idle)
 
 func _physics_process(delta: float) -> void:
 	
 	Tool_select()
-	if movable == true:
+	if movable == true:# if the player can move , get the direction of the input
 		var direction = Input.get_vector("Left", "Right", "Up", "Down")
 		velocity = SPEED * direction
-		if Input.is_action_pressed("shift"):
+		if Input.is_action_pressed("shift"):#set velocity based on the input direction and the players speed (const)
 			if Global.stamina > 0 and Staminacheckervariable.regencap == false:#checks if theres staminaa and if the regencap is active or not before sprinting
-				velocity *= 4
+				velocity *= 4# When the shift button is clicked , and stamina is bigger than zero . and my stamina cooldown isnt happening 
 				Stamina.is_sprinting = true#Speeds up the character and sets the spriting varaibale
 				
 		else:
-			Stamina.is_sprinting = false
+			Stamina.is_sprinting = false# if shift isnt pressed the sprinting variable isnt activated
 			
 			
 		move_and_slide()
@@ -75,10 +75,9 @@ func Tool_select():
 func e ():
 	if Input.is_action_pressed("e"):
 		Global.seed = true
-		Sprite.scale = Vector2(30,30)
 	else:
 		Global.seed = false
-		Sprite.scale = Vector2(10,10)
+
 
 
 	

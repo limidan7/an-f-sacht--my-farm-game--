@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://fysj2t6orccr"]
+
+[ext_resource type="Texture2D" uid="uid://c4gyojrc5j4nv" path="res://Sprites/feather drop.png" id="1_lk6hl"]
+[ext_resource type="Script" uid="uid://rsq4uie18spd" path="res://feather.gd" id="2_r1unt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2affl"]
+radius = 32.55764
+
+[node name="Node2D" type="Node2D" unique_id=1767517947]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1899174788]
+scale = Vector2(5, 5)
+texture = ExtResource("1_lk6hl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=643076084]
+script = ExtResource("2_r1unt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1228565361]
+shape = SubResource("CircleShape2D_2affl")
+
+[node name="Timer" type="Timer" parent="." unique_id=1012457905]
+wait_time = 1.5
+autostart = true
+
+[connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="Area2D" method="_on_timer_timeout"]

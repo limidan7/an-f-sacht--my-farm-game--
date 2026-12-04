@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bg3ifvt6crl5h"]
+
+[ext_resource type="Texture2D" uid="uid://cosdajvu1hdoj" path="res://Sprites/Sprout Lands - Sprites - Basic pack/Characters/Free Chicken Sprites.png" id="1_45cuv"]
+[ext_resource type="Script" uid="uid://0f3yb21a8xai" path="res://Scripts/chicken.gd" id="1_jy3mo"]
+[ext_resource type="Script" uid="uid://bclmje83p1r7j" path="res://Scripts/areachicken.gd" id="3_7h841"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jy3mo"]
+atlas = ExtResource("1_45cuv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7h841"]
+atlas = ExtResource("1_45cuv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isa2u"]
+atlas = ExtResource("1_45cuv")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tl7hd"]
+atlas = ExtResource("1_45cuv")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtlia"]
+atlas = ExtResource("1_45cuv")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vs43v"]
+atlas = ExtResource("1_45cuv")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2affl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jy3mo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7h841")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isa2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl7hd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtlia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vs43v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2affl"]
+radius = 5.6035695
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v2wjl"]
+radius = 5.2038445
+
+[node name="Chicken" type="CharacterBody2D" unique_id=1685971604]
+scale = Vector2(5, 5)
+script = ExtResource("1_jy3mo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=954135264]
+z_index = 1
+position = Vector2(-2.9999998, 2.9999998)
+sprite_frames = SubResource("SpriteFrames_2affl")
+animation = &"Idle"
+frame_progress = 0.7565431
+offset = Vector2(2.9999998, -2.9999998)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=973725875]
+position = Vector2(0, 2.9802322e-08)
+shape = SubResource("CircleShape2D_2affl")
+
+[node name="Timer" type="Timer" parent="." unique_id=767744853]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1220726885]
+script = ExtResource("3_7h841")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1499901176]
+position = Vector2(-2.9802322e-08, 2.9802322e-08)
+shape = SubResource("CircleShape2D_v2wjl")
+
+[connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]

@@ -1,10 +1,9 @@
 extends Node2D
-var chicken = preload("res://Scenes/chicken.tscn")
-@onready var Player = $"../Player"
-@onready var chickensnode = %Chickens
+var Level = "res://Scenes/Level.tscn"
+var chicken = load("res://Scenes/chicken.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("spawned")
+	pass
 	
 
 
@@ -20,6 +19,13 @@ func _process(delta: float) -> void:
 	
 
 
+
 func _on_timer_timeout() -> void:
 	print("hatched")
+
+	var chickeninstance = chicken.instantiate()
+	print(chickeninstance)
+	chickeninstance.global_position = global_position
+
+	get_parent().add_child(chickeninstance)
 	queue_free()

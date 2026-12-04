@@ -335,12 +335,16 @@ unique_name_in_owner = true
 [node name="chicken 2" parent="Chickens" unique_id=585868518 instance=ExtResource("7_ienac")]
 
 [node name="chicken1" parent="Chickens" unique_id=1685971604 instance=ExtResource("7_ienac")]
+position = Vector2(1856.9999, 1000.99994)
 
 [node name="chicken3" parent="Chickens" unique_id=1567008779 instance=ExtResource("7_ienac")]
+position = Vector2(-327.99997, -494.99997)
 
 [node name="chicken4" parent="Chickens" unique_id=917389147 instance=ExtResource("7_ienac")]
+position = Vector2(612.99994, -125.99999)
 
 [node name="eggorganiser" type="Node2D" parent="." unique_id=1070509479]
+position = Vector2(-1156, 250)
 
 [connection signal="toggled" from="CanvasLayer/Sprint button" to="CanvasLayer/Sprint button" method="_on_toggled"]
 

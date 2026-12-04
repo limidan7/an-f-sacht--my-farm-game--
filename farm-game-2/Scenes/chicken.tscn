@@ -70,6 +70,7 @@ scale = Vector2(5, 5)
 script = ExtResource("1_jy3mo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=954135264]
+z_index = 1
 position = Vector2(-2.9999998, 2.9999998)
 sprite_frames = SubResource("SpriteFrames_2affl")
 animation = &"Idle"
