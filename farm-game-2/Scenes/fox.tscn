@@ -121,9 +121,7 @@ script = ExtResource("1_e6g21")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_2affl")
 animation = &"walk"
-autoplay = "walk"
-frame = 2
-frame_progress = 0.059318487
+frame_progress = 0.9045434
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1703879115]
 position = Vector2(0, 1.0000004)
@@ -137,3 +135,4 @@ disabled = true
 shape = SubResource("CircleShape2D_2affl")
 
 [connection signal="area_entered" from="chicken_detect area" to="." method="_on_chicken_detect_area_area_entered"]
+[connection signal="area_exited" from="chicken_detect area" to="." method="_on_chicken_detect_area_area_exited"]
