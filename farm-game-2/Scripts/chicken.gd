@@ -20,7 +20,7 @@ func _ready() -> void:
 		randomize()
 		if position.x > 870 and position.y > 420:
 			pass
-		$CollisionShape2D.disabled = true
+		$CollisionShape2D.disabled = false
 		randaction()
 		$AnimatedSprite2D.scale = Vector2(1,1)
 	else:

@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://b6knmaskrtvkt"]
+
+[ext_resource type="Script" uid="uid://dedfdtstuj0na" path="res://Scenes/fox.gd" id="1_e6g21"]
+[ext_resource type="Texture2D" uid="uid://c2cijy6ooy5tb" path="res://Sprites/cozy-farm-lite/Fox Sprite Sheet.png" id="1_fslue"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6g21"]
+atlas = ExtResource("1_fslue")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yj2lq"]
+atlas = ExtResource("1_fslue")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1jln"]
+atlas = ExtResource("1_fslue")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hww6"]
+atlas = ExtResource("1_fslue")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llyw2"]
+atlas = ExtResource("1_fslue")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myukr"]
+atlas = ExtResource("1_fslue")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbn5l"]
+atlas = ExtResource("1_fslue")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xrd0"]
+atlas = ExtResource("1_fslue")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii5gc"]
+atlas = ExtResource("1_fslue")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_endee"]
+atlas = ExtResource("1_fslue")
+region = Rect2(128, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr8fp"]
+atlas = ExtResource("1_fslue")
+region = Rect2(160, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xss23"]
+atlas = ExtResource("1_fslue")
+region = Rect2(192, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpgx8"]
+atlas = ExtResource("1_fslue")
+region = Rect2(224, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2affl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6g21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yj2lq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1jln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hww6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llyw2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myukr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbn5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xrd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ii5gc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_endee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nr8fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xss23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpgx8")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2wjl"]
+size = Vector2(20, 14.000001)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2affl"]
+radius = 147.40013
+
+[node name="Node2D" type="CharacterBody2D" unique_id=288117851]
+scale = Vector2(5, 5)
+script = ExtResource("1_e6g21")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=774421791]
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_2affl")
+animation = &"walk"
+autoplay = "walk"
+frame = 2
+frame_progress = 0.059318487
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1703879115]
+position = Vector2(0, 1.0000004)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_v2wjl")
+disabled = true
+
+[node name="chicken_detect area" type="Area2D" parent="." unique_id=138649046]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chicken_detect area" unique_id=638911954]
+shape = SubResource("CircleShape2D_2affl")
+
+[connection signal="area_entered" from="chicken_detect area" to="." method="_on_chicken_detect_area_area_entered"]

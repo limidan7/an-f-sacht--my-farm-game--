@@ -1,6 +1,6 @@
 extends Label
 
-@onready var Staminanode = $"../../Player/Stamina"
+@onready var Staminanode = $"../../../Player/Stamina"
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	

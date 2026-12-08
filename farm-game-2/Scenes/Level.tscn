@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://bcp57oxlhgde4" path="res://Scripts/StaminaBar.gd" id="13_bktio"]
 [ext_resource type="Script" uid="uid://c4k46p7dakjfp" path="res://Scripts/Sprint_button.gd" id="13_fhlu0"]
 [ext_resource type="Script" uid="uid://dyccx7e5mpqyy" path="res://Scripts/chickencount.gd" id="14_44tr1"]
+[ext_resource type="PackedScene" uid="uid://b6knmaskrtvkt" path="res://Scenes/fox.tscn" id="16_44tr1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fhlu0"]
 texture = ExtResource("1_esopp")
@@ -287,19 +288,6 @@ offset_bottom = 23.0
 label_settings = SubResource("LabelSettings_fhlu0")
 script = ExtResource("3_8rbpu")
 
-[node name="sprint amount" type="Label" parent="CanvasLayer" unique_id=1235992]
-unique_name_in_owner = true
-offset_left = 761.0
-offset_top = 21.0
-offset_right = 1127.0
-offset_bottom = 79.0
-text = "Stamina Bar Text"
-label_settings = SubResource("LabelSettings_ienac")
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("7_5rrr5")
-metadata/_edit_use_anchors_ = true
-
 [node name="Sprint button" type="Button" parent="CanvasLayer" unique_id=945038255]
 anchors_preset = 2
 anchor_top = 1.0
@@ -324,6 +312,18 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 show_percentage = false
 script = ExtResource("13_bktio")
 
+[node name="sprint amount" type="Label" parent="CanvasLayer/ProgressBar" unique_id=1235992]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 366.0
+offset_bottom = 58.0
+text = "Stamina Bar Text"
+label_settings = SubResource("LabelSettings_ienac")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_5rrr5")
+metadata/_edit_use_anchors_ = true
+
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=2141821648]
 offset_right = 40.0
 offset_bottom = 23.0
@@ -343,8 +343,8 @@ position = Vector2(-327.99997, -494.99997)
 [node name="chicken4" parent="Chickens" unique_id=917389147 instance=ExtResource("7_ienac")]
 position = Vector2(612.99994, -125.99999)
 
-[node name="eggorganiser" type="Node2D" parent="." unique_id=1070509479]
-position = Vector2(-1156, 250)
+[node name="Node2D" parent="." unique_id=288117851 instance=ExtResource("16_44tr1")]
+position = Vector2(64, 1)
 
 [connection signal="toggled" from="CanvasLayer/Sprint button" to="CanvasLayer/Sprint button" method="_on_toggled"]
 

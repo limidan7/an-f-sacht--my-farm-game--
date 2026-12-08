@@ -247,6 +247,7 @@ script = ExtResource("1_rpqav")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=927011924]
 position = Vector2(0.5, 6)
 shape = SubResource("RectangleShape2D_jy3mo")
+debug_color = Color(0.97390443, 0, 0.4340493, 0.41960785)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1290114553]
 texture_filter = 1
